@@ -1,0 +1,23 @@
+name: Basic CI Pipeline
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: List files
+        run: ls -la
+      - name: Run application
+        run: python3 main.py
+      - name: Confirm workflow output
+        run: echo "Hello, world!"
