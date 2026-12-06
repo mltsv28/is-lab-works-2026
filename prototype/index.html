@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Складской учёт</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="login" class="login-view">
+    <aside class="login-aside">
+      <a class="brand" href="./" aria-label="Складской учёт, главная"><span class="mark">С</span> Складской учёт</a>
+      <div>
+        <p class="eyebrow">Рабочее пространство</p>
+        <p class="aside-title">Остатки на складе</p>
+        <p>Проверяйте доступное количество товаров и находите позиции, которые пора пополнить.</p>
+      </div>
+      <div class="warehouse"><span class="dot"></span> Основной склад</div>
+    </aside>
+    <section class="login-main" aria-labelledby="login-title">
+      <h1 id="login-title">Вход в систему</h1>
+      <form id="login-form">
+        <label for="username">Логин</label>
+        <input id="username" name="username" autocomplete="off" required>
+        <label for="password">Пароль</label>
+        <div class="password">
+          <input id="password" name="password" type="password" autocomplete="off" required>
+          <button type="button" id="toggle-password" class="visibility" aria-controls="password" aria-pressed="false">Показать</button>
+        </div>
+        <p id="login-error" class="error" role="alert" hidden>Введите логин от 3 символов и пароль от 8 символов.</p>
+        <button type="submit" class="primary">Войти</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="dashboard" class="workspace" hidden>
+    <header class="topbar">
+      <span class="brand"><span class="mark">С</span> Складской учёт</span>
+      <nav aria-label="Разделы склада">
+        <button type="button" data-tab="all" aria-current="page">Обзор</button>
+        <button type="button" data-tab="low">К пополнению</button>
+      </nav>
+      <button type="button" id="logout" class="secondary">Выйти</button>
+    </header>
+    <main class="dash-main" aria-labelledby="dashboard-title">
+      <div class="dashboard-title">
+        <div><p class="eyebrow">Основной склад</p><h1 id="dashboard-title" tabindex="-1">Остатки на складе</h1></div>
+        <span class="date">Срез на 5 декабря 2026 г.</span>
+      </div>
+      <div class="summary" aria-label="Сводные показатели">
+        <div><span>Товарных позиций</span><strong id="sku-count"></strong></div>
+        <div><span>Единиц на складе</span><strong id="unit-count"></strong></div>
+        <div><span>К пополнению</span><strong id="low-count"></strong></div>
+      </div>
+      <section class="stock" aria-labelledby="stock-title">
+        <div class="stock-title">
+          <h2 id="stock-title">Номенклатура</h2>
+          <div class="controls">
+            <label class="sr-only" for="search">Поиск по названию или артикулу</label>
+            <input id="search" type="search" placeholder="Название или артикул">
+            <label class="sr-only" for="sort">Сортировка</label>
+            <select id="sort"><option value="original">По артикулу</option><option value="amount">Сначала малый остаток</option></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Артикул</th><th scope="col">Наименование</th><th scope="col">Остаток</th><th scope="col">Минимум</th><th scope="col">Статус</th></tr></thead>
+            <tbody id="items"></tbody>
+          </table>
+        </div>
+        <p class="footnote" id="count" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
