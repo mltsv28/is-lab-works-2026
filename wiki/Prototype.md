@@ -18,5 +18,5 @@
 
 Макет содержит три фрейма. Кнопка «Войти» открывает общий дашборд. «К пополнению» показывает две дефицитные позиции, а «Обзор» возвращает полную таблицу. Кнопки «Выйти» на обоих экранах возвращают форму входа.
 
-- [Интерактивный просмотр Figma](https://www.figma.com/proto/ssJZToTd0uM9mokLTDBrUw?node-id=0-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2)
+- [Интерактивный просмотр Figma](https://www.figma.com/proto/ssJZToTd0uM9mokLTDBrUw?node-id=0-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A2)
 - [Макет и схема переходов в редакторе Figma](https://www.figma.com/design/ssJZToTd0uM9mokLTDBrUw)
